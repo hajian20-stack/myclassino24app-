@@ -147,7 +147,7 @@ export default{async fetch(req,env){const u=new URL(req.url);
   if(ROLES.includes(s0))role=s0;else if(s0&&!sub&&!RES.includes(s0)&&CODE_RX.test(s0)){code=s0;role=ROLES.includes(seg[1])?seg[1]:''}
   else if(sub&&ROLES.includes(seg[0]))role=seg[0];
   if(u.pathname==='/about')return page(dec.decode(Uint8Array.from(atob(LANDING_B64),c=>c.charCodeAt(0))));
-  if(!code&&!role)return page(HTML);
+  if(!code&&!role)return page(dec.decode(Uint8Array.from(atob(LANDING_B64),c=>c.charCodeAt(0))));
   let sc=null;if(code){try{await init(env);sc=await schoolOf(env,code)}catch(e){return msgPage('خطای سرور')}if(sc.err)return msgPage(sc.err)}
   const a=role?APPS[role]:null,mf=role?(code?'/manifest/'+sc.code+'/'+role+'.json':'/manifest-'+role+'.json'):'';
   return page(HTML.replace('<head>','<head>'+(role?'<link rel="manifest" href="'+mf+'"><meta name="theme-color" content="'+a.t+'">':'')+'<script>'+(code?'window.SCH="'+sc.code+'";':'')+(role?'window.APP_ROLE="'+a.r+'"':'')+'</script>'))}
